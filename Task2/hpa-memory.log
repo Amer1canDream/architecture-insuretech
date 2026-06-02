@@ -1,0 +1,8 @@
+NAME              REFERENCE             TARGETS           MINPODS   MAXPODS   REPLICAS   AGE
+test-app-memory   Deployment/test-app   memory: 41%/80%   1         10        1          88m
+test-app-memory   Deployment/test-app   memory: 52%/80%   1         10        1          89m
+test-app-memory   Deployment/test-app   memory: 94%/80%   1         10        1          90m
+test-app-memory   Deployment/test-app   memory: 94%/80%   1         10        1          90m
+test-app-memory   Deployment/test-app   memory: 94%/80%   1         10        2          90m
+test-app-memory   Deployment/test-app   memory: 52%/80%   1         10        2          91m
+test-app-memory   Deployment/test-app   memory: 52%/80%   1         10        2          92m

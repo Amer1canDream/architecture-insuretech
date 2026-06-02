@@ -1,0 +1,250 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36" version="29.6.6">
+  <diagram name="InsureTech to-be" id="dc27f42ab0b4412d">
+    <mxGraphModel dx="4691" dy="1662" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2100" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n101" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#0D47A1" value="InsureTech — целевая технологическая архитектура (to-be)" vertex="1">
+          <mxGeometry height="40" width="800" x="600" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="n102" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#424242;fontStyle=2" value="Yandex Cloud · Регион ru-central1 · 3 зоны доступности · 99,9% SLA · RTO 45 мин · RPO 15 мин" vertex="1">
+          <mxGeometry height="24" width="800" x="600" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n103" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;labelBackgroundColor=none;verticalAlign=top;html=1;fillColor=#1F4E79;strokeColor=#0F2F4A;fontColor=#1F4E79;fontStyle=1" value="Клиент [Person] регионы РФ, все часовые пояса" vertex="1">
+          <mxGeometry height="100" width="80" x="960" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="n104" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9B9B9B;strokeColor=#6F6F6F;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="Платёжный сервис [Software System] оплата страховок" vertex="1">
+          <mxGeometry height="80" width="180" x="40" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="n105" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9B9B9B;strokeColor=#6F6F6F;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="Системы партнёров [Software System] оформление через партнёров" vertex="1">
+          <mxGeometry height="80" width="180" x="40" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="n106" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9B9B9B;strokeColor=#6F6F6F;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="Системы страховых компаний [Software System] тарифы, андеррайтинг" vertex="1">
+          <mxGeometry height="100" width="180" x="1820" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="n107" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#212121;dashed=1;dashPattern=12 6;fontColor=#212121;fontStyle=1;fontSize=14;verticalAlign=top;align=left;spacingLeft=14;spacingTop=6;strokeWidth=1.5;arcSize=2" value="Yandex Cloud · ru-central1" vertex="1">
+          <mxGeometry height="1180" width="1540" x="240" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="n108" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#00A3A1;strokeColor=#007F7E;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="Yandex Cloud DNS [Управляемый DNS] geo-routing + healthchecks фейловер на уровне клиента" vertex="1">
+          <mxGeometry height="80" width="240" x="740" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="n109" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#00A3A1;strokeColor=#007F7E;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="Yandex CDN [Edge-кэш] равное время загрузки статики из любого региона" vertex="1">
+          <mxGeometry height="80" width="240" x="1040" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="n110" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#00A3A1;strokeColor=#007F7E;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="Yandex Application Load Balancer [L7, multi-AZ] active health checks /healthz распределение по 3 AZ" vertex="1">
+          <mxGeometry height="80" width="340" x="840" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="n111" edge="1" parent="1" source="n103" style="endArrow=classic;html=1;rounded=0;exitDx=0;exitDy=0;strokeColor=#424242;strokeWidth=1.4" target="n108" value="DNS resolve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n112" edge="1" parent="1" source="n108" style="endArrow=classic;html=1;rounded=0;exitDx=0;exitDy=0;strokeColor=#424242;strokeWidth=1.4" target="n109" value="статика">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n113" edge="1" parent="1" source="n108" style="endArrow=classic;html=1;rounded=0;exitDx=0;exitDy=0;strokeColor=#424242;strokeWidth=1.4" target="n110" value="REST API (HTTPS)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n114" edge="1" parent="1" source="n109" style="endArrow=classic;html=1;dashed=1;dashPattern=4 2;strokeColor=#424242;strokeWidth=1" target="n110" value="cache miss">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n115" edge="1" parent="1" source="n103" style="endArrow=classic;html=1;strokeColor=#424242;strokeWidth=1.2;fontSize=10" target="n104" value="HTTPS redirect оплата">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-50" y="140" />
+              <mxPoint x="-50" y="750" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n116" edge="1" parent="1" source="n105" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#616161;strokeWidth=1.2;fontSize=10;fontColor=#424242" target="n110" value="оформление страховок [REST]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="860" />
+              <mxPoint x="700" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n117" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE7F6;strokeColor=#5E35B1;dashed=0;fontColor=#311B92;fontStyle=1;fontSize=13;verticalAlign=top;align=center;arcSize=4;strokeWidth=1" value="Зона доступности A · ru-central1-a" vertex="1">
+          <mxGeometry height="620" width="480" x="270" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="n118" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE7F6;strokeColor=#5E35B1;dashed=0;fontColor=#311B92;fontStyle=1;fontSize=13;verticalAlign=top;align=center;arcSize=4;strokeWidth=1" value="Зона доступности B · ru-central1-b" vertex="1">
+          <mxGeometry height="620" width="480" x="780" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="n119" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE7F6;strokeColor=#5E35B1;dashed=0;fontColor=#311B92;fontStyle=1;fontSize=13;verticalAlign=top;align=center;arcSize=4;strokeWidth=1" value="Зона доступности D · ru-central1-d" vertex="1">
+          <mxGeometry height="620" width="480" x="1290" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="n120" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#326DE6;dashed=1;dashPattern=8 4;fontColor=#1A4ED8;fontStyle=1;fontSize=12;verticalAlign=top;align=left;spacingLeft=10;strokeWidth=2" value="Yandex Managed Service for Kubernetes — единый растянутый кластер (3 master-узла, по одному в каждой AZ)" vertex="1">
+          <mxGeometry height="350" width="1520" x="260" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="n121" edge="1" parent="1" source="n110" style="endArrow=classic;html=1;strokeColor=#424242;strokeWidth=1.6;fontSize=10;fontStyle=1" target="n120" value="TLS · L7 балансировка">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n122" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#1A4ED8;fontStyle=2" value="InsureTech namespace · AZ-A" vertex="1">
+          <mxGeometry height="22" width="280" x="580" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="n123" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0061A6;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="InsureTech Web [Pod&amp;nbsp; React] x N" vertex="1">
+          <mxGeometry height="38" width="200" x="330" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="n124" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0061A6;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="core-app [Pod&amp;nbsp; Kotlin/Spring] × N" vertex="1">
+          <mxGeometry height="38" width="200" x="330" y="666" as="geometry" />
+        </mxCell>
+        <mxCell id="n125" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0061A6;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="client-info [Pod&amp;nbsp; Kotlin/Spring] x N" vertex="1">
+          <mxGeometry height="38" width="200" x="330" y="712" as="geometry" />
+        </mxCell>
+        <mxCell id="n126" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0061A6;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="ins-product-aggregator [Pod&amp;nbsp; Kotlin/Spring] x N" vertex="1">
+          <mxGeometry height="38" width="200" x="330" y="758" as="geometry" />
+        </mxCell>
+        <mxCell id="n127" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0061A6;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="ins-comp-settlement [Pod&amp;nbsp; Kotlin/Spring] x N" vertex="1">
+          <mxGeometry height="38" width="200" x="330" y="804" as="geometry" />
+        </mxCell>
+        <mxCell id="n128" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#1A4ED8;fontStyle=2" value="InsureTech namespace · AZ-B" vertex="1">
+          <mxGeometry height="22" width="280" x="1070" y="598" as="geometry" />
+        </mxCell>
+        <mxCell id="n129" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0061A6;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="InsureTech Web [Pod&amp;nbsp; React] x N" vertex="1">
+          <mxGeometry height="38" width="200" x="840" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="n130" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0061A6;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="core-app [Pod&amp;nbsp; Kotlin/Spring] x N" vertex="1">
+          <mxGeometry height="38" width="200" x="840" y="666" as="geometry" />
+        </mxCell>
+        <mxCell id="n131" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0061A6;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="client-info [Pod&amp;nbsp; Kotlin/Spring] x N" vertex="1">
+          <mxGeometry height="38" width="200" x="840" y="712" as="geometry" />
+        </mxCell>
+        <mxCell id="n132" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0061A6;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="ins-product-aggregator [Pod&amp;nbsp; Kotlin/Spring] x N" vertex="1">
+          <mxGeometry height="38" width="200" x="840" y="758" as="geometry" />
+        </mxCell>
+        <mxCell id="n133" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0061A6;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="ins-comp-settlement [Pod&amp;nbsp; Kotlin/Spring] x N" vertex="1">
+          <mxGeometry height="38" width="200" x="840" y="804" as="geometry" />
+        </mxCell>
+        <mxCell id="n134" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#1A4ED8;fontStyle=2" value="InsureTech namespace · AZ-D" vertex="1">
+          <mxGeometry height="22" width="280" x="1310" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="n135" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0061A6;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="InsureTech Web [Pod&amp;nbsp; React] x N" vertex="1">
+          <mxGeometry height="38" width="200" x="1350" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="n136" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0061A6;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="core-app [Pod&amp;nbsp; Kotlin/Spring] x N" vertex="1">
+          <mxGeometry height="38" width="200" x="1350" y="666" as="geometry" />
+        </mxCell>
+        <mxCell id="n137" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0061A6;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="client-info [Pod Kotlin/Spring] x N" vertex="1">
+          <mxGeometry height="38" width="200" x="1350" y="712" as="geometry" />
+        </mxCell>
+        <mxCell id="n138" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0061A6;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="ins-product-aggregator [Pod&amp;nbsp; Kotlin/Spring] x N" vertex="1">
+          <mxGeometry height="38" width="200" x="1350" y="758" as="geometry" />
+        </mxCell>
+        <mxCell id="n139" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;strokeColor=#0061A6;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;arcSize=10" value="ins-comp-settlement [Pod&amp;nbsp; Kotlin/Spring] x N" vertex="1">
+          <mxGeometry height="38" width="200" x="1350" y="804" as="geometry" />
+        </mxCell>
+        <mxCell id="n140" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#D04A02;strokeColor=#A53C02;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center" value="Yandex Managed PostgreSQL MASTER Patroni leader core-db + client-db + settlement-db (50 GB)" vertex="1">
+          <mxGeometry height="90" width="200" x="400" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="n141" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#E07B3B;strokeColor=#A53C02;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center" value="Yandex Managed PostgreSQL SYNC REPLICA Patroni replica синхронная реплика RPO ≈ 0" vertex="1">
+          <mxGeometry height="90" width="200" x="910" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="n142" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#E8A772;strokeColor=#A53C02;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center" value="Yandex Managed PostgreSQL ASYNC REPLICA Patroni replica асинхронная (для read-only)" vertex="1">
+          <mxGeometry height="90" width="200" x="1420" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="n143" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#C2185B;fontColor=#880E4F;fontStyle=2;fontSize=11;align=center;verticalAlign=middle;arcSize=8" value="Patroni + etcd кворум (3 узла, по 1 в каждой AZ) — автоматический failover &lt; 30 сек" vertex="1">
+          <mxGeometry height="30" width="1280" x="370" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="n144" edge="1" parent="1" source="n140" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#C2185B;strokeWidth=2;fontColor=#880E4F;fontSize=10;fontStyle=1" target="n141" value="streaming repl. synchronous_commit=on">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n145" edge="1" parent="1" source="n141" style="endArrow=classic;html=1;dashed=1;dashPattern=6 3;strokeColor=#C2185B;strokeWidth=1.6;fontColor=#880E4F;fontSize=10;fontStyle=1" target="n142" value="streaming repl. async">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n146" edge="1" parent="1" source="n140" style="endArrow=classic;html=1;dashed=1;dashPattern=6 3;strokeColor=#C2185B;strokeWidth=1.6;fontColor=#880E4F;fontSize=10;fontStyle=1" target="n142" value="streaming repl. async (fallback)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="1140" />
+              <mxPoint x="1420" y="1140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n147" edge="1" parent="1" source="n124" style="endArrow=classic;html=1;rounded=0;exitDx=0;exitDy=0;strokeColor=#424242;strokeWidth=1.4" target="n140" value="TCP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n148" edge="1" parent="1" source="n125" style="endArrow=classic;html=1;rounded=0;exitDx=0;exitDy=0;strokeColor=#424242;strokeWidth=1.4" target="n140" value="TCP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n149" edge="1" parent="1" source="n127" style="endArrow=classic;html=1;rounded=0;exitDx=0;exitDy=0;strokeColor=#424242;strokeWidth=1.4" target="n140" value="TCP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n150" edge="1" parent="1" source="n130" style="endArrow=classic;html=1;rounded=0;exitDx=0;exitDy=0;strokeColor=#424242;strokeWidth=1.4" target="n140" value="TCP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n151" edge="1" parent="1" source="n131" style="endArrow=classic;html=1;rounded=0;exitDx=0;exitDy=0;strokeColor=#424242;strokeWidth=1.4" target="n140" value="TCP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n152" edge="1" parent="1" source="n133" style="endArrow=classic;html=1;rounded=0;exitDx=0;exitDy=0;strokeColor=#424242;strokeWidth=1.4" target="n140" value="TCP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n153" edge="1" parent="1" source="n136" style="endArrow=classic;html=1;rounded=0;exitDx=0;exitDy=0;strokeColor=#424242;strokeWidth=1.4" target="n140" value="TCP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n154" edge="1" parent="1" source="n137" style="endArrow=classic;html=1;rounded=0;exitDx=0;exitDy=0;strokeColor=#424242;strokeWidth=1.4" target="n140" value="TCP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n155" edge="1" parent="1" source="n139" style="endArrow=classic;html=1;rounded=0;exitDx=0;exitDy=0;strokeColor=#424242;strokeWidth=1.4" target="n140" value="TCP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n156" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#946600;strokeColor=#6D4B00;fontColor=#FFFFFF;fontSize=11;fontStyle=1;align=center" value="Yandex Object Storage [S3-совместимое] полный бэкап раз в сутки + WAL архивация каждые 5 мин (RPO 15 мин, PITR)" vertex="1">
+          <mxGeometry height="100" width="300" x="860" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="n157" edge="1" parent="1" style="endArrow=classic;html=1;dashed=1;dashPattern=2 2;strokeColor=#946600;strokeWidth=1.2;fontColor=#5A4500;fontSize=10;fontStyle=2" target="n156" value="WAL + base backup">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="1030" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n158" edge="1" parent="1" source="n141" style="endArrow=classic;html=1;dashed=1;dashPattern=2 2;strokeColor=#946600;strokeWidth=1.2;fontColor=#5A4500;fontSize=10;fontStyle=2" target="n156" value="WAL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n159" edge="1" parent="1" source="n142" style="endArrow=classic;html=1;dashed=1;dashPattern=2 2;strokeColor=#946600;strokeWidth=1.2;fontColor=#5A4500;fontSize=10;fontStyle=2" target="n156" value="WAL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n160" edge="1" parent="1" source="n132" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#616161;strokeWidth=1.2;fontSize=10;fontColor=#424242" target="n106" value="получение тарифов [REST / SOAP / GraphQL]">
+          <mxGeometry relative="1" x="0.4485" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1240" y="720" />
+              <mxPoint x="1810" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n161" edge="1" parent="1" source="n133" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#616161;strokeWidth=1.2;fontSize=10;fontColor=#424242" target="n106" value="взаиморасчёты [REST / SOAP / GraphQL]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1240" y="850" />
+              <mxPoint x="1810" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n162" edge="1" parent="1" source="n130" style="endArrow=classic;html=1;strokeColor=#424242;strokeWidth=1.2;fontSize=10" target="n104" value="проведение оплаты [HTTPS]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="700" />
+              <mxPoint x="240" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n163" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8DC;strokeColor=#B89200;fontColor=#5A4500;fontSize=11;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;spacingRight=4;size=14" value="1. Стратегия масштабирования: горизонтальное. - Stateless-сервисы (Web, core-app, client-info,   ins-product-aggregator, ins-comp-settlement)   масштабируются HPA по CPU/RPS. - Cluster Autoscaler добавляет worker-узлы. - 3 зоны доступности - &amp;gt;= 99,95% (бизнес 99,9%)." vertex="1">
+          <mxGeometry height="170" width="320" x="20" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="n164" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8DC;strokeColor=#B89200;fontColor=#5A4500;fontSize=11;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;spacingRight=4;size=14" value="2. Kubernetes: ОДИН растянутый кластер на 3 AZ. Обоснование: - 50 GB данных и 1 регион - нет смысла в   независимых кластерах с раздельным CI/CD. - Единый control-plane -&amp;gt; один Helm/ArgoCD,   упрощается роллаут и observability. - topologySpreadConstraints + podAntiAffinity   гарантируют по 1 реплике каждого сервиса в AZ. - Master-узлы (3 шт) разнесены по AZ -&amp;gt; потеря   одной зоны не выводит control-plane из строя." vertex="1">
+          <mxGeometry height="220" width="330" x="1670" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="n165" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8DC;strokeColor=#B89200;fontColor=#5A4500;fontSize=11;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;spacingRight=4;size=14" value="3. Балансировка и health checks. - Cloud DNS: HTTP healthcheck на ALB endpoint каждые   10 сек - DNS-failover при недоступности региона. - ALB: active healthcheck /healthz по каждому backend-у   (под) каждые 5 сек, 2 fail - out of rotation. - kube-proxy / Service: readiness + liveness probes   на каждом поде (HTTP /healthz и /readyz). - PgBouncer перед Postgres + healthcheck на 6432. - CDN: origin health check ALB." vertex="1">
+          <mxGeometry height="180" width="320" x="20" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="n166" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8DC;strokeColor=#B89200;fontColor=#5A4500;fontSize=11;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;spacingRight=4;size=14" value="4. Фейловер-стратегия (клиент &amp;lt;-&amp;gt; приложение): Active–Active по 3 зонам через ALB. При падении AZ: - ALB исключает unhealthy backends за 10–15 сек. - Patroni переключает мастер БД на sync-реплику   в соседней AZ за &amp;lt; 30 сек (PromoteRole). - Клиенту не нужно ничего делать&amp;nbsp; DNS остаётся. - Полный RTO: &amp;lt; 1 мин - При потере региона: восстановление из Object   Storage в резервном регионе (cold DR) =&amp;lt; 45 мин." vertex="1">
+          <mxGeometry height="200" width="330" x="1670" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="n167" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8DC;strokeColor=#B89200;fontColor=#5A4500;fontSize=11;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;spacingRight=4;size=14" value="5 Конфигурация БД: Yandex Managed PostgreSQL с фреймворком Patroni + etcd (3 узла кворума). - 1 MASTER + 1 SYNC + 1 ASYNC replica по AZ. - synchronous_commit = remote_apply на sync-узле -&amp;gt; транзакция подтверждается только после   применения на реплике (RPO ~ 0 для критики). - Async-реплика принимает read-only трафик   (отчёты, history клиентов). - WAL archive в Object Storage каждые 5 мин -&amp;gt; PITR с гранулярностью 5 мин. - Полный base-backup раз в сутки + WAL инкрементно." vertex="1">
+          <mxGeometry height="200" width="380" x="20" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="n168" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8DC;strokeColor=#B89200;fontColor=#5A4500;fontSize=11;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;spacingRight=4;size=14" value="6. Шардирование БД: НЕ применяем. - Общий объём 50 GB - на 2-3 порядка меньше порога,   при котором шардирование оправдано (&amp;gt;= 1–2 TB). - Уже есть вертикальное разделение по сервисам   (core-db, client-db, ins-comp-settlement-db). - Горизонтальная масштабируемость чтений   решается read-репликами. - Шардирование добавляется при росте до &amp;gt;= 1 TB   или &amp;gt; 5-10 k TPS - пока не требуется." vertex="1">
+          <mxGeometry height="170" width="380" x="1280" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="n169" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#999999;fontColor=#212121;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;spacingRight=8" value="Легенда:&amp;nbsp; синий — сервис (под) в Kubernetes,&amp;nbsp; бирюзовый — инфраструктура (DNS, CDN, ALB),&amp;nbsp; серый — внешняя система, оранжевый цилиндр — PostgreSQL (Master/Sync/Async), тёмно-жёлтый цилиндр - Object Storage (бэкапы) &amp;lt;=&amp;gt; розовая сплошная - синхронная репликация -&amp;gt; розовая пунктирная -&amp;gt; асинхронная репликация -&amp;gt; зелёная пунктирная - healthcheck" vertex="1">
+          <mxGeometry height="70" width="1160" x="420" y="1340" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
